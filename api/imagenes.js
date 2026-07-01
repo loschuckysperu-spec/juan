@@ -14,6 +14,14 @@ const COLLECTION = 'imagenes';
 const MAX_BYTES = 12 * 1024 * 1024;
 const ALLOWED_FORMATS = new Set(['jpg', 'jpeg', 'png', 'webp', 'avif', 'gif']);
 
+function setCors(res) {
+  // Permite que cualquier página web consuma esta API.
+  res.setHeader('Access-Control-Allow-Origin', '*');
+  res.setHeader('Access-Control-Allow-Methods', 'GET, POST, PUT, DELETE, OPTIONS');
+  res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization');
+  res.setHeader('Access-Control-Max-Age', '86400');
+}
+
 function sendJson(res, statusCode, payload) {
   res.statusCode = statusCode;
   res.setHeader('Content-Type', 'application/json; charset=utf-8');
@@ -133,6 +141,7 @@ async function destroyImage(publicId) {
 }
 
 module.exports = async function handler(req, res) {
+  setCors(res);
   res.setHeader('Allow', 'GET, POST, PUT, DELETE, OPTIONS');
 
   if (req.method === 'OPTIONS') {
